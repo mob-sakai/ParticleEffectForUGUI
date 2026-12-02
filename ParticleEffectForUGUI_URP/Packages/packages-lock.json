@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.coffee.development": {
+      "version": "https://github.com/mob-sakai/Coffee.Internal.git?path=Packages/Development",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "1fbc7583e26dd226e3f49c2703e3ceb44e6bcd84"
+    },
     "com.coffee.nano-monitor": {
       "version": "https://github.com/mob-sakai/Coffee.Internal.git?path=Packages/NanoMonitor",
       "depth": 0,
@@ -7,14 +14,14 @@
       "dependencies": {
         "com.unity.ugui": "1.0.0"
       },
-      "hash": "837a42e346860e230168db0803f53d0adf120c42"
+      "hash": "1fbc7583e26dd226e3f49c2703e3ceb44e6bcd84"
     },
     "com.coffee.symbolic-linker": {
       "version": "https://github.com/mob-sakai/Coffee.Internal.git?path=Packages/SymbolicLinker",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "837a42e346860e230168db0803f53d0adf120c42"
+      "hash": "1fbc7583e26dd226e3f49c2703e3ceb44e6bcd84"
     },
     "com.coffee.ui-particle": {
       "version": "file:../../Packages/src",
