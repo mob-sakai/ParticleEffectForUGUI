@@ -1,3 +1,21 @@
+# [4.15.0](https://github.com/mob-sakai/ParticleEffectForUGUI/compare/v4.14.2...v4.15.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* cap unscaled attractor delta time ([5a4ac11](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/5a4ac11045d073d6c20fea8ece0aaa1dc719ce79)), closes [#362](https://github.com/mob-sakai/ParticleEffectForUGUI/issues/362)
+* fix potential NPE in code ([a411720](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/a411720885100c23977ac7bd19369f9614945f0a))
+* preserve active particles on repeated Play ([2b8f372](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/2b8f372cc714e0ff2c9a8a7c5ecd18ed691cf27c)), closes [#355](https://github.com/mob-sakai/ParticleEffectForUGUI/issues/355)
+
+
+### Features
+
+* add hemisphere particle attractor movement ([92c0953](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/92c095338b32a632029a61513a887bc83316d073)), closes [#344](https://github.com/mob-sakai/ParticleEffectForUGUI/issues/344)
+* add In/OutSmooth particle attractor movements & ClearParticleSystems method ([1a6d9f8](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/1a6d9f8a259008f18cdacd2cb76f50aa712c90ed)), closes [#378](https://github.com/mob-sakai/ParticleEffectForUGUI/issues/378)
+* add UIParticle.isPlaying ([addf70b](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/addf70b49fd2f6b1beb4cac9904803de17fae77c)), closes [#371](https://github.com/mob-sakai/ParticleEffectForUGUI/issues/371)
+* experimental UIParticle.Emit method ([024374a](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/024374a297aef93e612838359e370a4ed7b27a27)), closes [#387](https://github.com/mob-sakai/ParticleEffectForUGUI/issues/387)
+* support delay curves in particle attractor ([13e9f9e](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/13e9f9e89696e8dfccbc651c2c4433348f08c3f0)), closes [#321](https://github.com/mob-sakai/ParticleEffectForUGUI/issues/321)
+
 ## [4.14.2](https://github.com/mob-sakai/ParticleEffectForUGUI/compare/v4.14.1...v4.14.2) (2026-10-28)
 
 
