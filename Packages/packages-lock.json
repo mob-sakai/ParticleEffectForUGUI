@@ -5,14 +5,14 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "3c280f1a8f4db5038b881ff07f270efd9638fa31"
+      "hash": "1fbc7583e26dd226e3f49c2703e3ceb44e6bcd84"
     },
     "com.coffee.minimal-resource": {
       "version": "https://github.com/mob-sakai/Coffee.Internal.git?path=Packages/MinimalResource",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "3c280f1a8f4db5038b881ff07f270efd9638fa31"
+      "hash": "1fbc7583e26dd226e3f49c2703e3ceb44e6bcd84"
     },
     "com.coffee.nano-monitor": {
       "version": "https://github.com/mob-sakai/Coffee.Internal.git?path=Packages/NanoMonitor",
@@ -21,7 +21,7 @@
       "dependencies": {
         "com.unity.ugui": "1.0.0"
       },
-      "hash": "3c280f1a8f4db5038b881ff07f270efd9638fa31"
+      "hash": "1fbc7583e26dd226e3f49c2703e3ceb44e6bcd84"
     },
     "com.coffee.ui-particle": {
       "version": "file:src",

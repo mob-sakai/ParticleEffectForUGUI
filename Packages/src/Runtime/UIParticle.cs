@@ -350,12 +350,57 @@ namespace Coffee.UIExtensions
             ? m_Scale3D
             : m_Scale3D.GetScaled(canvasScale, transform.localScale);
 
-        public List<ParticleSystem> particles => m_Particles;
+        public List<ParticleSystem> particles
+        {
+            get
+            {
+                if (m_Particles == null)
+                {
+                    m_Particles = new List<ParticleSystem>();
+                }
+
+                return m_Particles;
+            }
+        }
+
+        internal AnimatableProperty[] animatableProperties
+        {
+            get
+            {
+                if (m_AnimatableProperties == null)
+                {
+                    m_AnimatableProperties = Array.Empty<AnimatableProperty>();
+                }
+
+                return m_AnimatableProperties;
+            }
+        }
 
         /// <summary>
         /// Paused.
         /// </summary>
         public bool isPaused { get; private set; }
+
+        /// <summary>
+        /// Returns true if this component is active and not paused, and if there are live particles in a registered, active ParticleSystem,
+        /// or if particles will be generated in the future. Does not take into account the state of the source in Mesh Sharing.
+        /// </summary>
+        public bool isPlaying
+        {
+            get
+            {
+                if (!isActiveAndEnabled || isPaused) return false;
+
+                var systems = particles;
+                for (var i = 0; i < systems.Count; i++)
+                {
+                    var ps = systems[i];
+                    if (ps && ps.gameObject.activeInHierarchy && (ps.IsAlive(false) || ps.isPlaying)) return true;
+                }
+
+                return false;
+            }
+        }
 
         public Vector3 parentScale { get; private set; }
 
@@ -448,8 +493,47 @@ namespace Coffee.UIExtensions
         /// </summary>
         public void Play()
         {
-            particles.Exec(p => p.Simulate(0, false, true));
+            particles.Exec(p =>
+            {
+                if (isPaused || p.isStopped)
+                {
+                    p.Simulate(0, false, true);
+                }
+            });
+
             isPaused = false;
+        }
+
+        /// <summary>
+        /// 登録された各ParticleSystemから指定数の粒子を放出します。
+        /// </summary>
+        /// <param name="count">各ParticleSystemから放出する粒子数。</param>
+        public void Emit(int count)
+        {
+            if (count < 0) throw new ArgumentOutOfRangeException(nameof(count), "The emission count must be non-negative.");
+            if (count == 0) return;
+
+            UpdateTransformScale();
+            particles.Exec(p =>
+            {
+                var particleTransform = p.transform;
+                var localPosition = particleTransform.localPosition;
+                var localRotation = particleTransform.localRotation;
+                var position = particleTransform.position;
+                var rotation = particleTransform.rotation;
+                var scale = UIParticleRenderer.GetWorldScale(this, p);
+                try
+                {
+                    particleTransform.SetPositionAndRotation(
+                        UIParticleRenderer.GetSimulationPosition(p, position, scale), rotation);
+                    p.Emit(count);
+                }
+                finally
+                {
+                    particleTransform.localPosition = localPosition;
+                    particleTransform.localRotation = localRotation;
+                }
+            });
         }
 
         /// <summary>
@@ -622,6 +706,8 @@ namespace Coffee.UIExtensions
         /// </summary>
         public void RefreshParticles(List<ParticleSystem> particleSystems)
         {
+            if (particleSystems == null) return;
+
             // Collect children UIParticleRenderer components.
             // #246: Nullptr exceptions when using nested UIParticle components in hierarchy
             _renderers.Clear();
@@ -662,8 +748,9 @@ namespace Coffee.UIExtensions
         internal void UpdateTransformScale()
         {
             _tracker.Clear();
-            canvasScale = canvas.rootCanvas.transform.localScale.Inverse();
-            parentScale = transform.parent.lossyScale;
+            var rootCanvas = canvas != null ? canvas.rootCanvas : null;
+            canvasScale = rootCanvas != null ? rootCanvas.transform.localScale.Inverse() : Vector3.one;
+            parentScale = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
             if (autoScalingMode != AutoScalingMode.Transform)
             {
                 if (_isScaleStored)
@@ -755,9 +842,11 @@ namespace Coffee.UIExtensions
         private Camera GetBakeCamera()
         {
             if (canvas == null) return Camera.main;
-            if (!useCustomView && canvas.renderMode != RenderMode.ScreenSpaceOverlay && canvas.rootCanvas.worldCamera)
+            var rootCanvas = canvas.rootCanvas;
+            if (!useCustomView && rootCanvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay &&
+                rootCanvas.worldCamera)
             {
-                return canvas.rootCanvas.worldCamera;
+                return rootCanvas.worldCamera;
             }
 
             if (_bakeCamera != null)
