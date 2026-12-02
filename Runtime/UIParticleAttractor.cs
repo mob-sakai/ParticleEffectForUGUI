@@ -447,7 +447,7 @@ namespace Coffee.UIExtensions
 
         private static long GetAttractionParticleKey(ParticleSystem particleSystem, ParticleSystem.Particle particle)
         {
-            return ((long)particleSystem.GetInstanceID() << 32) | particle.randomSeed;
+            return ((long)particleSystem.GetHashCode() << 32) | particle.randomSeed;
         }
 
         private float EvaluateDelayRate(float randomValue)
