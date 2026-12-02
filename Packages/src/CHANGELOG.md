@@ -1,3 +1,10 @@
+## [4.15.1](https://github.com/mob-sakai/ParticleEffectForUGUI/compare/v4.15.0...v4.15.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* compile error in Unity 6.5 or later ([1063e42](https://github.com/mob-sakai/ParticleEffectForUGUI/commit/1063e429554a34184108c143ab81435682fe88b1))
+
 # [4.15.0](https://github.com/mob-sakai/ParticleEffectForUGUI/compare/v4.14.2...v4.15.0) (2026-12-02)
 
 
